@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Akun Game - Zann x juraa Store</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial}
+  body{background:#0f1220;color:#fff}
+  header{background:#1a1f3a;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+  header h1{font-size:20px;color:#7cf}
+  .container{max-width:1100px;margin:24px auto;padding:0 16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .card{background:#171b30;border:1px solid #2a2f55;border-radius:12px;padding:14px}
+  .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .card h3{margin:10px 0 6px;font-size:16px}
+  .price{color:#7cf;font-weight:700}
+  .btn{background:#4c8dff;border:none;color:#fff;padding:10px 14px;border-radius:8px;cursor:pointer;width:100%;margin-top:8px}
+  .btn:hover{opacity:0.9}
+  .cart{position:fixed;right:16px;bottom:16px;background:#171b30;border:1px solid #2a2f55;padding:14px;border-radius:12px;width:300px}
+  .cart h4{margin-bottom:8px}
+  .cart-item{display:flex;justify-content:space-between;font-size:14px;margin:6px 0}
+  footer{padding:24px;text-align:center;color:#aaa;font-size:12px}
+  .badge{background:#2a2f55;padding:2px 8px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Zann x juraa Store</h1>
+  <span class="badge">Jual Beli Akun Game Aman</span>
+</header>
+
+<div class="container">
+  <h2>Katalog Akun</h2>
+  <div class="grid" id="catalog"></div>
+</div>
+
+<div class="cart">
+  <h4>Keranjang</h4>
+  <div id="cart-list">Belum ada item</div>
+  <button class="btn" onclick="checkoutWA()">Checkout via WhatsApp</button>
+</div>
+
+<footer>
+    * Pastikan transaksi sesuai TOS game. Admin tidak bertanggung jawab atas banned.
+</footer>
+
+<script>
+const products = [
+  {id:1, game:"Free fire", title:"heroic vault jibun evo 5 max2 otw3", price:350000, img:"https://ibb.co.com/fGk7cGbj"},
+  {id:2, game:"Genshin Impact", title:"AR60, 5x Limited 5★, Welkin 90d", price:1200000, img:"https://placehold.co/400x300/1a1f3a/7cf?text=Genshin"},
+  {id:3, game:"Valorant", title:"Radiant, 50+ Skin Bundle", price:900000, img:"https://placehold.co/400x300/1a1f3a/7cf?text=Valorant"},
+  {id:4, game:"PUBG Mobile", title:"Conqueror, 20+ M416 Lv7", price:650000, img:"https://placehold.co/400x300/1a1f3a/7cf?text=PUBG"}
+];
+
+let cart = [];
+
+function renderCatalog(){
+  const wrap = document.getElementById('catalog');
+  wrap.innerHTML = products.map(p => `
+    <div class="card">
+      <img src="${p.img}" alt="${p.title}">
+      <span class="badge">${p.game}</span>
+      <h3>${p.title}</h3>
+      <div class="price">Rp ${p.price.toLocaleString('id-ID')}</div>
+      <button class="btn" onclick="addToCart(${p.id})">Tambah ke Keranjang</button>
+    </div>
+  `).join('');
+}
+
+function addToCart(id){
+  const item = products.find(p => p.id === id);
+  cart.push(item);
+  renderCart();
+}
+
+function renderCart(){
+  const list = document.getElementById('cart-list');
+  if(cart.length === 0){ list.innerHTML = 'Belum ada item'; return; }
+  let total = cart.reduce((a,b)=>a+b.price,0);
+  list.innerHTML = cart.map((c,i)=>`
+    <div class="cart-item"><span>${c.game}</span><span>Rp ${c.price.toLocaleString('id-ID')}</span></div>
+  `).join('') + `<hr style="margin:8px 0;border-color:#2a2f55"><div class="cart-item"><b>Total</b><b>Rp ${total.toLocaleString('id-ID')}</b></div>`;
+}
+
+function checkoutWA(){
+  if(cart.length === 0) return alert('Keranjang masih kosong');
+  const nomor = "6283124433110"; // ganti dengan nomor WA kamu
+  let pesan = "Halo, saya mau beli:\n";
+  cart.forEach(c => pesan += `- ${c.game}: ${c.title} - Rp ${c.price.toLocaleString('id-ID')}\n`);
+  let total = cart.reduce((a,b)=>a+b.price,0);
+  pesan += `Total: Rp ${total.toLocaleString('id-ID')}`;
+  window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`, '_blank');
+}
+
+renderCatalog();
+</script>
+</body>
+</html>
